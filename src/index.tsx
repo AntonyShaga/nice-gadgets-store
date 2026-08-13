@@ -8,7 +8,13 @@ import { ScrollToTop } from './components/ScrollToTop';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <Provider store={store}>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter
+      basename={import.meta.env.BASE_URL}
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <App />
       <ScrollToTop />
     </BrowserRouter>
